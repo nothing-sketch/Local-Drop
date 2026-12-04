@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalDrop - Personal File Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">L</div>
+                <h2>LocalDrop</h2>
+            </div>
+
+            <p class="menu-title">MENU</p>
+
+            <nav>
+                <a href="#" class="nav-link active" data-category="all">
+                    <span>▦</span> All Files
+                </a>
+
+                <a href="#" class="nav-link" data-category="image">
+                    <span>▧</span> Images
+                </a>
+
+                <a href="#" class="nav-link" data-category="document">
+                    <span>▤</span> Documents
+                </a>
+
+                <a href="#" class="nav-link" data-category="video">
+                    <span>▷</span> Videos
+                </a>
+
+                <a href="#" class="nav-link" data-category="other">
+                    <span>▣</span> Others
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="storage-card">
+                    <h4>Storage Overview</h4>
+                    <div class="storage-info">
+                        <span>Used Storage</span>
+                        <span id="storage-text">0 MB</span>
+                    </div>
+
+                    <div class="storage-bar">
+                        <div id="storage-progress"></div>
+                    </div>
+
+                    <p>Local preview only</p>
+                </div>
+
+                <div class="connection-status">
+                    <span class="status-dot"></span>
+                    Frontend Demo
+                </div>
+            </div>
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>My Files</h1>
+                    <p>Manage your personal files in one place.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-icon">J</div>
+                    <span>Personal Space</span>
+                </div>
+            </header>
+
+
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-content">
+                    <div class="upload-icon">☁</div>
+
+                    <h2>Upload Your Files</h2>
+
+                    <p>
+                        Drag and drop your files here or browse
+                        from your device.
+                    </p>
+
+                    <input type="file" id="file-input" multiple hidden>
+
+                    <button id="browse-btn" class="primary-btn">
+                        + Browse Files
+                    </button>
+
+                    <span class="upload-note">
+                        Select multiple files at once
+                    </span>
+                </div>
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">▦</div>
+                    <div>
+                        <p>Total Files</p>
+                        <h2 id="total-files">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▧</div>
+                    <div>
+                        <p>Images</p>
+                        <h2 id="total-images">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">▤</div>
+                    <div>
+                        <p>Documents</p>
+                        <h2 id="total-documents">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">▷</div>
+                    <div>
+                        <p>Videos</p>
+                        <h2 id="total-videos">0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Recent Files -->
+            <section class="files-section">
+
+                <div class="files-header">
+                    <div>
+                        <h2>Recent Files</h2>
+                        <p>Manage your uploaded files.</p>
+                    </div>
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="text"
+                            id="search-input"
+                            placeholder="Search files..."
+                        >
+                    </div>
+                </div>
+
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NAME</th>
+                                <th>SIZE</th>
+                                <th>TYPE</th>
+                                <th>DATE ADDED</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="file-list">
+                            <tr id="empty-row">
+                                <td colspan="5" class="empty-message">
+                                    No files uploaded yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer>
+                LocalDrop © 2026 | Personal Cloud File Manager
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
